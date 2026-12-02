@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* ---- Delhi Shop dizayn tizimi (Lovable loyihasidan tiklangan) ---- */
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+
+  --radius: 0.75rem;
+
+  --color-background: oklch(97% 0.018 75);
+  --color-foreground: oklch(22% 0.04 20);
+  --color-card: oklch(99% 0.01 80);
+  --color-card-foreground: oklch(22% 0.04 20);
+
+  --color-maroon: oklch(27% 0.08 15);
+  --color-maroon-foreground: oklch(96% 0.02 80);
+  --color-gold: oklch(78% 0.13 75);
+  --color-gold-foreground: oklch(25% 0.06 30);
+
+  --color-primary: oklch(40% 0.14 20);
+  --color-primary-foreground: oklch(97% 0.02 80);
+
+  --color-muted: oklch(96.8% 0.007 247.896);
+  --color-muted-foreground: oklch(50% 0.04 40);
+
+  --color-border: oklch(89% 0.03 70);
+  --color-ring: oklch(40% 0.14 20);
+  --color-destructive: oklch(57.7% 0.245 27.325);
+
+  --color-success: oklch(60% 0.14 150);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  /* TUZATISH: original kodda `outline-hidden` fokus ringini butunlay
+     o'chirib tashlagan edi — klaviatura bilan navigatsiya ko'rinmas edi.
+     Endi har bir interaktiv element uchun ko'rinadigan fokus ringi bor. */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Harakatni kamaytirish rejimini hurmat qilish */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Klaviatura foydalanuvchilari uchun "kontentga o'tish" havolasi */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+  }
+  .skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+  }
+}

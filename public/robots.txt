@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /savat
+Disallow: /sevimlilar
+Disallow: /qidiruv
+
+Sitemap: https://taj-trail-market.lovable.app/sitemap.xml
