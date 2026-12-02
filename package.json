@@ -8,7 +8,8 @@
     "sitemap": "node scripts/gen-sitemap.mjs",
     "build": "npm run sitemap && tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "set-webhook": "node scripts/set-webhook.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

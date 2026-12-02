@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ShopProvider } from "./context/ShopContext";
 import { Layout } from "./components/Layout";
@@ -13,6 +14,9 @@ import Favorites from "./pages/Favorites";
 import SearchResults from "./pages/SearchResults";
 import NotFound from "./pages/NotFound";
 
+/* Mini App faqat Telegram ichida ochiladi — asosiy bundle'ga kirmasin */
+const MiniApp = lazy(() => import("./miniapp/MiniApp"));
+
 /**
  * TUZATISH: original saytda routing umuman yo'q edi — 15 ta havola
  * `href="#"` edi va butun sayt bitta sahifadan iborat edi.
@@ -22,6 +26,16 @@ export default function App() {
     <ShopProvider>
       <BrowserRouter>
         <Routes>
+          {/* Telegram Mini App — saytning header/footer'isiz, alohida */}
+          <Route
+            path="/miniapp"
+            element={
+              <Suspense fallback={<div className="p-6 text-sm">Yuklanmoqda...</div>}>
+                <MiniApp />
+              </Suspense>
+            }
+          />
+
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/katalog" element={<Catalog />} />

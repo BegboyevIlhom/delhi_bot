@@ -1,0 +1,50 @@
+/* Telegram Mini App — Telegram temasiga moslashadigan ranglar.
+   Telegram tashqarisida (brauzerda demo) do'kon ranglari ishlatiladi. */
+.tgapp {
+  --bg: var(--tg-bg, oklch(97% 0.018 75));
+  --text: var(--tg-text, oklch(22% 0.04 20));
+  --hint: var(--tg-hint, oklch(50% 0.04 40));
+  --link: var(--tg-link, oklch(40% 0.14 20));
+  --btn: var(--tg-button, oklch(40% 0.14 20));
+  --btn-text: var(--tg-button-text, oklch(97% 0.02 80));
+  --sec-bg: var(--tg-secondary-bg, oklch(99% 0.01 80));
+  --line: color-mix(in oklab, var(--text) 12%, transparent);
+
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.tgapp .card { background: var(--sec-bg); }
+.tgapp .hint { color: var(--hint); }
+.tgapp .line { border-color: var(--line); }
+.tgapp .btn {
+  background: var(--btn);
+  color: var(--btn-text);
+}
+.tgapp .chip-on {
+  background: var(--btn);
+  color: var(--btn-text);
+}
+
+/* Pastki varaq (bottom sheet) animatsiyasi */
+@keyframes tg-sheet-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+.tg-sheet { animation: tg-sheet-up 0.22s cubic-bezier(0.16, 1, 0.32, 1); }
+
+@keyframes tg-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.tg-fade { animation: tg-fade 0.18s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-sheet, .tg-fade { animation: none; }
+}
+
+/* Scrollbar'ni yashirish — Telegram'da native ko'rinish uchun */
+.tg-noscroll::-webkit-scrollbar { display: none; }
+.tg-noscroll { scrollbar-width: none; }

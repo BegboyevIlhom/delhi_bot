@@ -7,3 +7,7 @@ dist-ssr
 .env.local
 tsconfig.tsbuildinfo
 *.tsbuildinfo
+
+# muhit o'zgaruvchilari
+.env*
+!.env.example

@@ -113,16 +113,87 @@ Domen o'zgarsa — `src/config/site.ts` dagi `url` ni yangilang va
 
 ---
 
+## Telegram bot va Mini App
+
+Bot va Mini App shu repoda, shu deploy'da ishlaydi — alohida server kerak emas.
+
+| Qism | Joyi | Vazifasi |
+|---|---|---|
+| Mini App | `/miniapp` (`src/miniapp/`) | Telegram ichidagi do'kon — katalog, savat, buyurtma |
+| Webhook | `/api/telegram` | `/start`, `/katalog`, `/aloqa`; mijoz xabarlarini adminga uzatadi |
+| Buyurtma | `/api/order` | Mini App'dan buyurtmani qabul qiladi va Telegram'ga yuboradi |
+
+Katalog bitta joyda — `src/data/catalog.ts`. Sayt ham, Mini App ham shundan
+o'qiydi, mahsulot ikki marta kiritilmaydi.
+
+### Sozlash
+
+**1. BotFather'da bot yarating** → tokenni oling.
+
+**2. Admin chat ID'ni aniqlang.** Buyurtmalar tushadigan guruh yoki shaxsiy
+chat. Guruh ID'si manfiy bo'ladi (`-100...`). Botni guruhga qo'shib,
+xabar yozing va `https://api.telegram.org/bot<TOKEN>/getUpdates` ni oching.
+
+**3. Vercel'da muhit o'zgaruvchilarini kiriting** (`.env.example` ga qarang):
+
+```
+TELEGRAM_BOT_TOKEN=...
+TELEGRAM_ADMIN_CHAT_ID=-100...
+TELEGRAM_WEBHOOK_SECRET=...      # openssl rand -hex 32
+WEBAPP_URL=https://<domen>/miniapp
+```
+
+**4. Webhook'ni o'rnating** (deploydan keyin, bir marta):
+
+```bash
+TELEGRAM_BOT_TOKEN=... \
+PUBLIC_URL=https://<domen> \
+TELEGRAM_WEBHOOK_SECRET=... \
+npm run set-webhook
+```
+
+Bu webhook'ni ulaydi, buyruqlar menyusini sozlaydi va botning pastki
+"Do'kon" tugmasini Mini App'ga bog'laydi.
+
+### Xavfsizlik
+
+- Mini App'dan kelgan har bir buyurtmaning `initData`'si serverda
+  **HMAC-SHA256** bilan tekshiriladi (Telegram'ning rasmiy usuli) —
+  soxta yoki o'zgartirilgan so'rov `401` oladi, 24 soatdan eski ham.
+- Webhook `secret_token` bilan himoyalangan — Telegram'dan kelmagan
+  so'rov `401` oladi.
+- Mijoz kiritgan matn Telegram xabariga HTML-escape qilib qo'yiladi.
+- Brauzerdan (Telegram tashqarisidan) kelgan buyurtma qabul qilinadi,
+  lekin admin xabarida **"tekshirilmagan"** deb belgilanadi. Buni
+  butunlay taqiqlash uchun `api/order.js` da `initData` bo'sh bo'lsa
+  `401` qaytarish kifoya.
+
+### Cheklovlar
+
+- Buyurtmalar **bazaga yozilmaydi** — faqat Telegram xabari sifatida
+  yuboriladi. Tarix, statuslar va CRM kerak bo'lsa, `api/order.js` ga
+  baza yoki Odoo chaqiruvi qo'shiladi.
+- To'lov onlayn emas — operator qo'ng'iroq qilib tasdiqlaydi.
+
+---
+
 ## Struktura
 
 ```
 src/
   config/site.ts        ⚠️ kontaktlar, yetkazib berish — SHU YERNI TO'LDIRING
-  data/catalog.ts       kategoriyalar va mahsulotlar
+  data/catalog.ts       kategoriyalar va mahsulotlar (sayt + Mini App)
   context/ShopContext   savat + sevimlilar (localStorage)
   components/           Header (drawer bilan), Footer, ProductCard, Seo, ...
   pages/                12 ta sahifa
-scripts/gen-sitemap.mjs sitemap generatori
+  miniapp/              Telegram Mini App (lazy-load, alohida chunk)
+api/
+  telegram.js           bot webhook
+  order.js              buyurtma qabul qilish
+  _lib/telegram.js      Telegram API + initData HMAC tekshiruvi
+scripts/
+  gen-sitemap.mjs       sitemap generatori
+  set-webhook.mjs       webhook va bot menyusini sozlash
 ```
 
 ## Deploy
